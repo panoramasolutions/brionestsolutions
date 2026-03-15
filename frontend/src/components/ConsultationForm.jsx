@@ -8,19 +8,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Calendar, Phone, Mail, User, MessageSquare, Building2 } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
 
-const ConsultationForm = () => {
+const ConsultationForm = ({ userType }) => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    customerType: '',
+    customerType: userType,
     propertyType: '',
     preferredDate: '',
     message: ''
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Update customerType when userType changes
+  React.useEffect(() => {
+    setFormData(prev => ({ ...prev, customerType: userType }));
+  }, [userType]);
 
   const handleChange = (e) => {
     setFormData({
@@ -74,28 +79,28 @@ const ConsultationForm = () => {
   };
 
   return (
-    <section id="consultation" className="py-20 bg-gradient-to-b from-[#FFF9F0] to-white">
+    <section id="consultation" className="py-12 sm:py-20 bg-gradient-to-b from-[#FFF9F0] to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#2C3E50] mb-4">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#2C3E50] mb-4">
             Book Your Free Consultation
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto px-4">
             One visit. Zero pressure. Complete clarity on transforming your home into a smart home.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-start">
           {/* Form */}
           <Card className="border-2 border-[#E8D5B5] bg-white shadow-xl">
             <CardHeader>
-              <CardTitle className="text-2xl text-[#2C3E50]">Schedule Your Visit</CardTitle>
-              <CardDescription>
+              <CardTitle className="text-xl sm:text-2xl text-[#2C3E50]">Schedule Your Visit</CardTitle>
+              <CardDescription className="text-sm sm:text-base">
                 Fill in your details and we'll get back to you within 24 hours
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="text-[#2C3E50]">
                     <User className="h-4 w-4 inline mr-2" />
@@ -221,7 +226,7 @@ const ConsultationForm = () => {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#C9A961] hover:bg-[#B89851] text-white text-lg py-6"
+                  className="w-full bg-[#C9A961] hover:bg-[#B89851] text-white text-base sm:text-lg py-5 sm:py-6"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? 'Booking...' : 'Book Free Consultation'}
@@ -231,11 +236,11 @@ const ConsultationForm = () => {
           </Card>
 
           {/* Info Cards */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <Card className="border-2 border-[#E8D5B5] bg-gradient-to-br from-[#C9A961]/10 to-[#F4E4C1]/20">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-[#2C3E50] mb-4">What to Expect</h3>
-                <ul className="space-y-3">
+              <CardContent className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-bold text-[#2C3E50] mb-4">What to Expect</h3>
+                <ul className="space-y-2 sm:space-y-3">
                   {[
                     'Free home assessment by our experts',
                     'Customized smart home plan for your needs',
@@ -245,10 +250,10 @@ const ConsultationForm = () => {
                     'No obligation to purchase'
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-start">
-                      <div className="w-6 h-6 rounded-full bg-[#C9A961] flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
-                        <div className="w-2 h-2 rounded-full bg-white"></div>
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#C9A961] flex items-center justify-center mr-2 sm:mr-3 mt-0.5 flex-shrink-0">
+                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white"></div>
                       </div>
-                      <span className="text-gray-700">{item}</span>
+                      <span className="text-sm sm:text-base text-gray-700">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -256,28 +261,28 @@ const ConsultationForm = () => {
             </Card>
 
             <Card className="border-2 border-[#E8D5B5] bg-gradient-to-br from-[#5B7C99]/10 to-[#4A6B84]/10">
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-[#2C3E50] mb-4">Contact Us</h3>
-                <div className="space-y-4">
+              <CardContent className="p-4 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-bold text-[#2C3E50] mb-4">Contact Us</h3>
+                <div className="space-y-3 sm:space-y-4">
                   <div className="flex items-start">
-                    <Phone className="h-5 w-5 text-[#5B7C99] mr-3 mt-1" />
+                    <Phone className="h-4 w-4 sm:h-5 sm:w-5 text-[#5B7C99] mr-2 sm:mr-3 mt-1" />
                     <div>
-                      <div className="font-semibold text-[#2C3E50]">Phone</div>
-                      <div className="text-gray-700">+91 98765 43210</div>
+                      <div className="font-semibold text-sm sm:text-base text-[#2C3E50]">Phone</div>
+                      <div className="text-sm sm:text-base text-gray-700">+91 98765 43210</div>
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <Mail className="h-5 w-5 text-[#5B7C99] mr-3 mt-1" />
+                    <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-[#5B7C99] mr-2 sm:mr-3 mt-1" />
                     <div>
-                      <div className="font-semibold text-[#2C3E50]">Email</div>
-                      <div className="text-gray-700">info@brionest.com</div>
+                      <div className="font-semibold text-sm sm:text-base text-[#2C3E50]">Email</div>
+                      <div className="text-sm sm:text-base text-gray-700">info@brionest.com</div>
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <Building2 className="h-5 w-5 text-[#5B7C99] mr-3 mt-1" />
+                    <Building2 className="h-4 w-4 sm:h-5 sm:w-5 text-[#5B7C99] mr-2 sm:mr-3 mt-1" />
                     <div>
-                      <div className="font-semibold text-[#2C3E50]">Office</div>
-                      <div className="text-gray-700">Available across major Indian cities</div>
+                      <div className="font-semibold text-sm sm:text-base text-[#2C3E50]">Office</div>
+                      <div className="text-sm sm:text-base text-gray-700">Available across major Indian cities</div>
                     </div>
                   </div>
                 </div>

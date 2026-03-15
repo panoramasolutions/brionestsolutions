@@ -1,32 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '../components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Badge } from '../components/ui/badge';
-import { 
-  Home as HomeIcon, 
-  Lightbulb, 
-  Zap, 
-  Shield, 
-  Smartphone, 
-  Users, 
-  Building2, 
-  UserCheck, 
-  TrendingUp,
-  Wifi,
-  ThermometerSun,
-  Camera,
-  Lock,
-  Wind,
-  ArrowRight,
-  Check,
-  Star,
-  Phone,
-  Mail,
-  MapPin,
-  Clock
-} from 'lucide-react';
+import { Home as HomeIcon, Users, Building2 } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
-import ServicesSection from '../components/ServicesSection';
 import ProductCatalogue from '../components/ProductCatalogue';
 import RealExamples from '../components/RealExamples';
 import BenefitsSection from '../components/BenefitsSection';
@@ -36,6 +11,7 @@ import Footer from '../components/Footer';
 
 const Home = () => {
   const [activeSection, setActiveSection] = useState('');
+  const [userType, setUserType] = useState('customer'); // 'customer' or 'builder'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,45 +45,65 @@ const Home = () => {
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-[#E8D5B5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex flex-col sm:flex-row justify-between items-center py-3 sm:py-0 sm:h-16 gap-3 sm:gap-0">
             <div className="flex items-center space-x-2">
-              <HomeIcon className="h-8 w-8 text-[#C9A961]" />
-              <span className="text-2xl font-bold text-[#2C3E50]">BrioNest Solutions</span>
+              <HomeIcon className="h-6 w-6 sm:h-8 sm:w-8 text-[#C9A961]" />
+              <span className="text-lg sm:text-2xl font-bold text-[#2C3E50]">BrioNest Solutions</span>
             </div>
             
-            <div className="hidden md:flex space-x-6">
-              {['services', 'products', 'examples', 'pricing', 'consultation'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item)}
-                  className={`text-sm font-medium transition-colors hover:text-[#C9A961] ${
-                    activeSection === item ? 'text-[#C9A961]' : 'text-[#2C3E50]'
-                  }`}
-                >
-                  {item.charAt(0).toUpperCase() + item.slice(1)}
-                </button>
-              ))}
+            {/* User Type Toggle */}
+            <div className="flex items-center space-x-1 sm:space-x-2 bg-[#F4E4C1]/30 p-1 rounded-lg">
+              <button
+                onClick={() => setUserType('customer')}
+                className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-all ${
+                  userType === 'customer' 
+                    ? 'bg-[#C9A961] text-white shadow-md' 
+                    : 'text-[#2C3E50] hover:bg-[#F4E4C1]'
+                }`}
+              >
+                <Users className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden xs:inline">For Customers</span>
+                <span className="xs:hidden">Customers</span>
+              </button>
+              <button
+                onClick={() => setUserType('builder')}
+                className={`flex items-center space-x-1 sm:space-x-2 px-2 sm:px-4 py-1.5 sm:py-2 rounded-md text-xs sm:text-sm font-medium transition-all ${
+                  userType === 'builder' 
+                    ? 'bg-[#C9A961] text-white shadow-md' 
+                    : 'text-[#2C3E50] hover:bg-[#F4E4C1]'
+                }`}
+              >
+                <Building2 className="h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden xs:inline">For Builders</span>
+                <span className="xs:hidden">Builders</span>
+              </button>
             </div>
 
             <Button 
               onClick={() => scrollToSection('consultation')}
-              className="bg-[#C9A961] hover:bg-[#B89851] text-white"
+              className="bg-[#C9A961] hover:bg-[#B89851] text-white text-xs sm:text-sm px-3 sm:px-4 py-2"
             >
-              Book Consultation
+              <span className="hidden sm:inline">Book Consultation</span>
+              <span className="sm:hidden">Book Now</span>
             </Button>
           </div>
         </div>
       </nav>
 
       {/* Main Content */}
-      <div className="pt-16">
-        <HeroSection scrollToConsultation={() => scrollToSection('consultation')} />
-        <ServicesSection />
-        <ProductCatalogue />
-        <RealExamples />
-        <BenefitsSection />
-        <PricingSection scrollToConsultation={() => scrollToSection('consultation')} />
-        <ConsultationForm />
+      <div className="pt-24 sm:pt-16">
+        <HeroSection 
+          scrollToConsultation={() => scrollToSection('consultation')} 
+          userType={userType}
+        />
+        <ProductCatalogue userType={userType} />
+        <RealExamples userType={userType} />
+        <BenefitsSection userType={userType} />
+        <PricingSection 
+          scrollToConsultation={() => scrollToSection('consultation')} 
+          userType={userType}
+        />
+        <ConsultationForm userType={userType} />
         <Footer />
       </div>
     </div>
