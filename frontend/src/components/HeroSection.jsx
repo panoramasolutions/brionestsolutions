@@ -43,7 +43,7 @@ const HeroSection = ({ scrollToConsultation, userType }) => {
           alt="Modern Smart Home"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#2C3E50]/90 via-[#2C3E50]/70 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1a2332]/95 via-[#1a2332]/85 to-[#1a2332]/70"></div>
       </div>
 
       {/* Content */}

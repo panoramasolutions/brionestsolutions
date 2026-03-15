@@ -46,9 +46,20 @@ const ConsultationForm = ({ userType }) => {
     setIsSubmitting(true);
 
     try {
-      // This will be replaced with actual API call
-      // For now, using mock functionality
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      const API_URL = process.env.REACT_APP_BACKEND_URL;
+      const response = await fetch(`${API_URL}/api/consultation`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to submit consultation');
+      }
+
+      const result = await response.json();
       
       toast({
         title: "Consultation Booked! 🎉",
@@ -61,15 +72,16 @@ const ConsultationForm = ({ userType }) => {
         name: '',
         email: '',
         phone: '',
-        customerType: '',
+        customerType: userType,
         propertyType: '',
         preferredDate: '',
         message: ''
       });
     } catch (error) {
+      console.error('Error:', error);
       toast({
         title: "Error",
-        description: "Something went wrong. Please try again.",
+        description: "Something went wrong. Please try again or contact us directly.",
         variant: "destructive",
         duration: 5000,
       });

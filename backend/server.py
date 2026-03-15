@@ -10,6 +10,8 @@ from typing import List
 import uuid
 from datetime import datetime, timezone
 
+# Import consultation routes
+from routes.consultation import router as consultation_router, initialize_sheet_headers
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -66,6 +68,9 @@ async def get_status_checks():
     
     return status_checks
 
+# Include consultation routes
+api_router.include_router(consultation_router, tags=["consultation"])
+
 # Include the router in the main app
 app.include_router(api_router)
 
@@ -83,6 +88,15 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+@app.on_event("startup")
+async def startup_event():
+    """Initialize Google Sheets on startup"""
+    logger.info("Starting up BrioNest Solutions API")
+    try:
+        initialize_sheet_headers()
+    except Exception as e:
+        logger.warning(f"Could not initialize Google Sheets: {str(e)}")
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

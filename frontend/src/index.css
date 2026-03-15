@@ -127,6 +127,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Hide Emergent Branding */
+[class*="emergent"],
+[id*="emergent"],
+a[href*="emergent.sh"],
+div[style*="emergent"],
+.pw-widget {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
